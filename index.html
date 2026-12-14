@@ -1,0 +1,1632 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KASUMI (霞) — TOKYO // AW26 CHROME EROSION</title>
+
+  <!-- Google Fonts: Syne (Sculptural Display), Cormorant Garamond (Editorial Serif), Space Grotesk (Industrial Sans), JetBrains Mono (Technical Metadata) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@300;400;500&family=Space+Grotesk:wght@300;400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN for rapid responsive utility primitives alongside custom chrome architecture -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* ==========================================================================
+       01. DESIGN TOKENS & LIQUID CHROME PALETTE
+       ========================================================================== */
+    :root {
+      --bg-obsidian: #070708;
+      --bg-graphite: #111215;
+      --bg-gunmetal: #1B1D22;
+      --surface-glass: rgba(17, 18, 21, 0.68);
+      --surface-glass-bright: rgba(255, 255, 255, 0.04);
+
+      --text-cold-white: #F2F4F7;
+      --text-silver: #C5CAD3;
+      --text-ash: #7D828D;
+      --text-dim: #4B505A;
+
+      --border-hairline: rgba(210, 218, 230, 0.14);
+      --border-chrome: rgba(242, 244, 247, 0.34);
+
+      --chrome-gradient: linear-gradient(
+        135deg,
+        #7c828d 0%,
+        #f2f4f7 24%,
+        #9aa1ad 48%,
+        #ffffff 72%,
+        #686e79 100%
+      );
+
+      --chrome-surface-gradient: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.09) 0%,
+        rgba(255, 255, 255, 0.01) 45%,
+        rgba(197, 202, 211, 0.06) 100%
+      );
+
+      --font-display: 'Syne', sans-serif;
+      --font-editorial: 'Cormorant Garamond', serif;
+      --font-sans: 'Space Grotesk', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      --ease-industrial: cubic-bezier(0.19, 1, 0.22, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      background-color: var(--bg-obsidian);
+      color: var(--text-cold-white);
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-obsidian);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #333740;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #8c93a0;
+    }
+
+    /* ==========================================================================
+       02. EARLY-2000s TOKYO DIGITAL MICRO-TEXTURES & AMBIENT OVERLAYS
+       ========================================================================== */
+    .cyber-grid-bg {
+      background-size: 64px 64px;
+      background-image:
+        linear-gradient(to right, rgba(242, 244, 247, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(242, 244, 247, 0.03) 1px, transparent 1px);
+    }
+
+    .scanlines-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 90;
+      background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 2px,
+        rgba(0, 0, 0, 0.22) 3px,
+        rgba(0, 0, 0, 0.22) 4px
+      );
+      opacity: 0.45;
+    }
+
+    /* ==========================================================================
+       03. TYPOGRAPHY & CHROME SPECULAR EFFECTS
+       ========================================================================== */
+    .font-display { font-family: var(--font-display); }
+    .font-editorial { font-family: var(--font-editorial); }
+    .font-sans-tech { font-family: var(--font-sans); }
+    .font-mono-tech { font-family: var(--font-mono); }
+
+    .chrome-text {
+      background: var(--chrome-gradient);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: chromeShift 9s linear infinite;
+    }
+
+    @keyframes chromeShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Glassmorphic Chrome Card */
+    .glass-chrome {
+      background: var(--surface-glass);
+      backdrop-filter: blur(18px) saturate(130%);
+      -webkit-backdrop-filter: blur(18px) saturate(130%);
+      border: 1px solid var(--border-hairline);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .glass-chrome::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--chrome-surface-gradient);
+      pointer-events: none;
+    }
+
+    /* Specular Sweep Button & Interactive Hover */
+    .chrome-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      background: linear-gradient(180deg, rgba(255,255,255,0.11) 0%, rgba(255,255,255,0.03) 100%);
+      border: 1px solid var(--border-chrome);
+      color: var(--text-cold-white);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      transition: all 0.35s var(--ease-industrial);
+      overflow: hidden;
+    }
+
+    .chrome-btn::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 80%;
+      height: 100%;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.35),
+        transparent
+      );
+      transform: skewX(-24deg);
+      transition: left 0.6s var(--ease-industrial);
+    }
+
+    .chrome-btn:hover {
+      border-color: #ffffff;
+      box-shadow: 0 0 24px rgba(242, 244, 247, 0.16);
+      transform: translateY(-1px);
+    }
+
+    .chrome-btn:hover::after {
+      left: 140%;
+    }
+
+    /* ==========================================================================
+       04. HIGH-CONTRAST AVANT-GARDE MONOCHROME PHOTOGRAPHY GRADING
+       ========================================================================== */
+    .editorial-photo-wrap {
+      position: relative;
+      overflow: hidden;
+      background-color: #0e1013;
+      border: 1px solid var(--border-hairline);
+    }
+
+    .editorial-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(100%) contrast(1.24) brightness(0.92);
+      transition: transform 0.9s var(--ease-industrial), filter 0.7s var(--ease-industrial);
+    }
+
+    .editorial-photo-wrap:hover .editorial-photo {
+      transform: scale(1.035);
+      filter: grayscale(100%) contrast(1.34) brightness(1.0);
+    }
+
+    /* Metallic Vignette & Specular Rim Overlay on Photos */
+    .editorial-photo-wrap::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.12), transparent 55%),
+        linear-gradient(180deg, rgba(7, 7, 8, 0.12) 0%, rgba(7, 7, 8, 0.72) 100%);
+      pointer-events: none;
+    }
+
+    /* Corner Registration Marks (Y2K Editorial Framing) */
+    .reg-marks {
+      position: relative;
+    }
+    .reg-marks::before,
+    .reg-marks::after {
+      content: "";
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-color: rgba(242, 244, 247, 0.55);
+      pointer-events: none;
+      z-index: 10;
+    }
+    .reg-marks::before {
+      top: 8px;
+      left: 8px;
+      border-top: 1px solid;
+      border-left: 1px solid;
+    }
+    .reg-marks::after {
+      bottom: 8px;
+      right: 8px;
+      border-bottom: 1px solid;
+      border-right: 1px solid;
+    }
+
+    /* ==========================================================================
+       05. SCROLL REVEAL & NAVIGATION ACTIVE STATES
+       ========================================================================== */
+    .reveal-up {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.85s var(--ease-industrial), transform 0.85s var(--ease-industrial);
+    }
+
+    .reveal-up.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .nav-link {
+      position: relative;
+      color: var(--text-ash);
+      transition: color 0.3s ease;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--text-cold-white);
+    }
+
+    .nav-link.active::before {
+      content: "■";
+      font-size: 7px;
+      margin-right: 6px;
+      color: #ffffff;
+      vertical-align: middle;
+    }
+
+    /* Lookbook X-Ray Blueprint Grid Overlay */
+    .xray-overlay {
+      background-image:
+        linear-gradient(to right, rgba(242, 244, 247, 0.16) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(242, 244, 247, 0.16) 1px, transparent 1px);
+      background-size: 28px 28px;
+      backdrop-filter: invert(0.92) contrast(1.25);
+      -webkit-backdrop-filter: invert(0.92) contrast(1.25);
+    }
+  </style>
+</head>
+<body class="cyber-grid-bg selection:bg-white selection:text-black">
+
+  <!-- Subtle CRT / Digital Print Micro-Scanline Layer -->
+  <div class="scanlines-overlay" aria-hidden="true"></div>
+
+  <!-- ========================================================================
+       01. FLOATING CHROME HEADER & TOKYO TELEMETRY BAR
+       ======================================================================== -->
+  <header class="fixed top-0 left-0 right-0 z-50 px-3 sm:px-6 pt-3 sm:pt-4">
+    <nav class="glass-chrome max-w-[1440px] mx-auto rounded-xl px-4 sm:px-6 py-3 flex items-center justify-between">
+      <!-- Brand Wordmark -->
+      <a href="#top" class="flex items-center gap-3 group focus:outline-none">
+        <div class="w-8 h-8 rounded-lg border border-white/30 flex items-center justify-center bg-white/5 group-hover:border-white transition-colors">
+          <span class="font-mono-tech text-xs font-medium tracking-tighter text-white">霞</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-display font-extrabold tracking-[0.22em] text-sm sm:text-base chrome-text leading-none">
+            KASUMI
+          </span>
+          <span class="font-mono-tech text-[9px] tracking-[0.2em] text-[#7D828D] mt-1">
+            TOKYO // EST. 2002
+          </span>
+        </div>
+      </a>
+
+      <!-- Live Tokyo JST Telemetry (Desktop) -->
+      <div class="hidden xl:flex items-center gap-6 font-mono-tech text-[11px] tracking-[0.14em] text-[#7D828D] border-x border-white/10 px-6">
+        <div class="flex items-center gap-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span>TYO_JST: <strong id="tokyo-clock" class="text-[#F2F4F7] font-normal">--:--:--</strong></span>
+        </div>
+        <span>35.6762° N, 139.6503° E</span>
+        <span class="text-[#C5CAD3]">ARCHIVE_VER: 26.04</span>
+      </div>
+
+      <!-- Desktop Navigation Links -->
+      <div class="hidden md:flex items-center gap-7 font-mono-tech text-[11px] tracking-[0.16em]">
+        <a href="#collection" class="nav-link py-1" data-nav="collection">01 / COLLECTION</a>
+        <a href="#lookbook" class="nav-link py-1" data-nav="lookbook">02 / LOOKBOOK</a>
+        <a href="#manifesto" class="nav-link py-1" data-nav="manifesto">03 / MANIFESTO</a>
+        <a href="#contact" class="nav-link py-1" data-nav="contact">04 / CONTACT</a>
+      </div>
+
+      <!-- Mobile Menu Trigger -->
+      <button
+        id="mobile-menu-btn"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        class="md:hidden chrome-btn rounded-lg px-3 py-2 text-[11px]"
+      >
+        <span id="mobile-menu-label">INDEX [+]</span>
+      </button>
+    </nav>
+
+    <!-- Mobile Navigation Drawer -->
+    <div
+      id="mobile-menu-drawer"
+      class="hidden md:hidden glass-chrome max-w-[1440px] mx-auto mt-2 rounded-xl p-5 border border-white/20"
+    >
+      <div class="flex flex-col space-y-4 font-mono-tech text-xs tracking-[0.18em]">
+        <a href="#collection" class="mobile-nav-item py-2 border-b border-white/10 flex justify-between items-center text-white">
+          <span>01 / COLLECTION — AW26</span>
+          <span class="text-[#7D828D]">→</span>
+        </a>
+        <a href="#lookbook" class="mobile-nav-item py-2 border-b border-white/10 flex justify-between items-center text-white">
+          <span>02 / LOOKBOOK SEQUENCE</span>
+          <span class="text-[#7D828D]">→</span>
+        </a>
+        <a href="#manifesto" class="mobile-nav-item py-2 border-b border-white/10 flex justify-between items-center text-white">
+          <span>03 / BRAND MANIFESTO</span>
+          <span class="text-[#7D828D]">→</span>
+        </a>
+        <a href="#contact" class="mobile-nav-item py-2 flex justify-between items-center text-white">
+          <span>04 / TRANSMISSION & SHOWROOM</span>
+          <span class="text-[#7D828D]">→</span>
+        </a>
+      </div>
+      <div class="mt-5 pt-3 border-t border-white/10 flex justify-between items-center font-mono-tech text-[10px] text-[#7D828D]">
+        <span>SHIBUYA-KU // TOKYO</span>
+        <span id="tokyo-clock-mobile">--:--:-- JST</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ======================================================================
+         02. FULL-SCREEN EDITORIAL LANDING HERO
+         ====================================================================== -->
+    <section class="relative min-h-screen flex flex-col justify-between pt-28 pb-8 px-4 sm:px-8 max-w-[1440px] mx-auto">
+      <!-- Top Editorial Metadata Strip -->
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-4 font-mono-tech text-[11px] tracking-[0.16em] text-[#7D828D]">
+        <div class="flex items-center gap-3">
+          <span class="px-2 py-0.5 rounded bg-white/10 text-white border border-white/20">CONCEPT ARCHIVE</span>
+          <span>カスミ // 霧とクロームの境界</span>
+        </div>
+        <div class="hidden sm:block">
+          SEASON AW26 — <span class="text-[#F2F4F7]">"CHROME EROSION / クロームの浸食"</span>
+        </div>
+        <div>
+          SERIAL: <span class="text-[#C5CAD3]">KSM-026-TYO</span>
+        </div>
+      </div>
+
+      <!-- Asymmetric Hero Composition -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center my-auto py-8">
+        <!-- Left Monumental Typography Column -->
+        <div class="lg:col-span-7 z-10 flex flex-col justify-center">
+          <p class="font-mono-tech text-xs tracking-[0.26em] text-[#C5CAD3] uppercase mb-4 flex items-center gap-3">
+            <span class="inline-block w-8 h-[1px] bg-white/50"></span>
+            INDEPENDENT AVANT-GARDE ATELIER
+          </p>
+
+          <h1 class="font-display font-extrabold uppercase tracking-[-0.04em] leading-[0.88] text-[clamp(3.6rem,9.5vw,8.6rem)] chrome-text select-none">
+            KASUMI
+          </h1>
+
+          <div class="mt-2 sm:mt-3 flex flex-wrap items-baseline gap-x-5 gap-y-2">
+            <span class="font-editorial italic text-3xl sm:text-5xl text-[#F2F4F7] tracking-tight">
+              Subsurface Silence
+            </span>
+            <span class="font-mono-tech text-xs sm:text-sm tracking-[0.2em] text-[#7D828D]">
+              [ 霞 — VOL. 24 ]
+            </span>
+          </div>
+
+          <p class="mt-6 max-w-xl text-sm sm:text-base text-[#C5CAD3] font-light leading-relaxed">
+            Sculpted from liquid-coated Japanese wool, anodized aluminum hardware, and memory-alloy nylon. KASUMI examines the friction between fleeting Tokyo morning mist and permanent industrial architecture.
+          </p>
+
+          <!-- Primary Hero Actions -->
+          <div class="mt-8 flex flex-wrap items-center gap-4">
+            <a href="#collection" class="chrome-btn rounded-xl px-6 py-3.5">
+              <span>EXPLORE AW26 COLLECTION</span>
+              <span>↘</span>
+            </a>
+            <a href="#lookbook" class="rounded-xl px-6 py-3.5 border border-white/15 hover:border-white/40 font-mono-tech text-xs tracking-[0.14em] text-[#C5CAD3] hover:text-white transition-colors">
+              ENTER LOOKBOOK [08 LOOKS]
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Asymmetric High-Contrast Editorial Portrait -->
+        <div class="lg:col-span-5 relative">
+          <div class="editorial-photo-wrap reg-marks rounded-2xl aspect-[3/4] max-h-[640px] w-full shadow-2xl">
+            <img
+              src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=1200&q=85"
+              alt="KASUMI AW26 Avant-Garde Monochrome Silhouette"
+              class="editorial-photo"
+              onerror="this.src='https://placehold.co/900x1200/111215/F2F4F7?text=KASUMI+AW26+%2F%2F+LOOK+01'"
+            />
+
+            <!-- Floating Spec Overlay inside Hero Image -->
+            <div class="absolute bottom-4 left-4 right-4 z-20 glass-chrome rounded-xl p-4 flex items-end justify-between gap-4">
+              <div>
+                <span class="font-mono-tech text-[10px] tracking-[0.18em] text-[#7D828D] block">
+                  KEY PIECE // PLATE_00
+                </span>
+                <p class="font-sans-tech text-sm font-medium text-white mt-0.5">
+                  Mercury-Coated Trench & Articulated Collar
+                </p>
+              </div>
+              <span class="font-mono-tech text-[11px] px-2.5 py-1 rounded bg-white/10 border border-white/20 text-white shrink-0">
+                FIG. 01
+              </span>
+            </div>
+          </div>
+
+          <!-- Offset Vertical Japanese Katakana Stamp -->
+          <div class="hidden sm:flex flex-col items-center gap-2 absolute -left-6 top-10 glass-chrome rounded-lg py-3 px-2 border border-white/20 z-20">
+            <span class="font-mono-tech text-[10px] tracking-widest text-white [writing-mode:vertical-rl]">
+              東京アバンギャルド
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Scroll & Telemetry Bar -->
+      <div class="flex items-center justify-between pt-4 border-t border-white/10 font-mono-tech text-[11px] tracking-[0.16em] text-[#7D828D]">
+        <span>00 // INDEX START</span>
+        <a href="#collection" class="flex items-center gap-2 text-[#C5CAD3] hover:text-white transition-colors">
+          <span>SCROLL TO ARCHIVE</span>
+          <span class="inline-block animate-bounce">↓</span>
+        </a>
+        <span class="hidden sm:inline">2002 — 2026 CONCEPT</span>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         03. LATEST COLLECTION ("01 // COLLECTION — AW26: CHROME EROSION")
+         ====================================================================== -->
+    <section id="collection" class="py-24 sm:py-32 px-4 sm:px-8 max-w-[1440px] mx-auto border-t border-white/10">
+      <!-- Section Header -->
+      <div class="reveal-up flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
+        <div>
+          <span class="font-mono-tech text-xs tracking-[0.22em] text-[#7D828D] block mb-3">
+            01 // COLLECTION ARCHIVE — AUTUMN / WINTER 2026
+          </span>
+          <h2 class="font-display font-bold uppercase text-3xl sm:text-5xl lg:text-6xl tracking-tight chrome-text">
+            CHROME EROSION
+          </h2>
+        </div>
+
+        <div class="max-w-md">
+          <p class="text-sm text-[#C5CAD3] leading-relaxed">
+            Six core silhouettes engineered in small runs in Okayama and Shibuya. Select any garment module to inspect technical textile specifications and construction notes.
+          </p>
+        </div>
+      </div>
+
+      <!-- Asymmetric Editorial Grid (Rendered dynamically + interactive modal inspection) -->
+      <div id="collection-grid" class="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8">
+        <!-- Cards injected via JS for clean data management and modal binding -->
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         04. INTERACTIVE LOOKBOOK ("02 // LOOKBOOK — ARCHIVE SEQUENCE")
+         ====================================================================== -->
+    <section id="lookbook" class="py-24 sm:py-32 px-4 sm:px-8 max-w-[1440px] mx-auto border-t border-white/10">
+      <div class="reveal-up flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <span class="font-mono-tech text-xs tracking-[0.22em] text-[#7D828D] block mb-3">
+            02 // INTERACTIVE SEQUENCE — RUNWAY & STUDIO PLATES
+          </span>
+          <h2 class="font-display font-bold uppercase text-3xl sm:text-5xl tracking-tight text-white">
+            LOOKBOOK <span class="font-editorial italic font-normal text-[#C5CAD3]">01—08</span>
+          </h2>
+        </div>
+
+        <!-- Lookbook Interactive Controls -->
+        <div class="flex flex-wrap items-center gap-3">
+          <button
+            id="xray-toggle-btn"
+            type="button"
+            aria-pressed="false"
+            class="chrome-btn rounded-xl px-4 py-2.5 text-[11px]"
+          >
+            <span class="w-2 h-2 rounded-full bg-white/40" id="xray-indicator"></span>
+            <span>X-RAY SPEC OVERLAY: <strong id="xray-status">OFF</strong></span>
+          </button>
+
+          <div class="flex items-center gap-2">
+            <button
+              id="look-prev-btn"
+              type="button"
+              aria-label="Previous look"
+              class="chrome-btn rounded-xl px-4 py-2.5"
+            >
+              ← PREV
+            </button>
+            <button
+              id="look-next-btn"
+              type="button"
+              aria-label="Next look"
+              class="chrome-btn rounded-xl px-4 py-2.5"
+            >
+              NEXT →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Lookbook Viewer Stage -->
+      <div class="reveal-up glass-chrome rounded-2xl p-4 sm:p-8 border border-white/15">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          <!-- Left: Large Interactive Look Frame -->
+          <div class="lg:col-span-7 relative">
+            <div class="editorial-photo-wrap reg-marks rounded-xl aspect-[4/5] max-h-[700px] w-full relative">
+              <img
+                id="lookbook-main-img"
+                src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1200&q=85"
+                alt="KASUMI Lookbook Plate"
+                class="editorial-photo"
+              />
+
+              <!-- X-Ray Technical Tailoring Overlay (Toggled by user) -->
+              <div
+                id="lookbook-xray-layer"
+                class="hidden absolute inset-0 xray-overlay z-20 p-6 flex flex-col justify-between transition-opacity duration-300"
+              >
+                <div class="flex justify-between items-start font-mono-tech text-xs text-black bg-white/90 px-3 py-2 rounded">
+                  <span>CAD_PATTERN_SCAN // <strong id="xray-code">KSM-L01</strong></span>
+                  <span>TOLERANCE: ±0.5MM</span>
+                </div>
+
+                <div class="my-auto border border-dashed border-black/80 rounded-lg p-4 bg-white/85 text-black font-mono-tech text-xs space-y-2">
+                  <div class="flex justify-between border-b border-black/20 pb-1">
+                    <span>SHOULDER DROP:</span>
+                    <strong id="xray-shoulder">54.0 CM (EXTENDED)</strong>
+                  </div>
+                  <div class="flex justify-between border-b border-black/20 pb-1">
+                    <span>CHEST ARTICULATION:</span>
+                    <strong id="xray-chest">128.0 CM (GUSSETED)</strong>
+                  </div>
+                  <div class="flex justify-between border-b border-black/20 pb-1">
+                    <span>HARDWARE SPEC:</span>
+                    <strong id="xray-hardware">YKK EXCELLA TITANIUM / MAGNETIC</strong>
+                  </div>
+                  <div class="flex justify-between">
+                    <span>FABRIC WEIGHT:</span>
+                    <strong id="xray-weight">460 GSM LIQUID-COATED</strong>
+                  </div>
+                </div>
+
+                <div class="font-mono-tech text-[10px] tracking-widest uppercase bg-black text-white px-3 py-1.5 rounded self-start">
+                  INTERNAL CONSTRUCTION TELEMETRY ACTIVE
+                </div>
+              </div>
+
+              <!-- Bottom Frame Counter Pill -->
+              <div class="absolute top-4 right-4 z-30 glass-chrome rounded-lg px-3 py-1.5 font-mono-tech text-xs text-white">
+                PLATE <span id="look-counter">01 / 08</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Look Dossier, Garment Breakdown & Filmstrip Selector -->
+          <div class="lg:col-span-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between border-b border-white/10 pb-4 font-mono-tech text-xs text-[#7D828D]">
+                <span id="look-serial">ARCHIVE_ID // KSM-AW26-L01</span>
+                <span id="look-jp-title" class="text-[#C5CAD3]">第01態 — 液体装甲</span>
+              </div>
+
+              <h3 id="look-title" class="font-display font-bold text-2xl sm:text-4xl text-white mt-5 tracking-tight">
+                LOOK 01 — LIQUID ARMOR SHELL
+              </h3>
+
+              <p id="look-description" class="mt-4 text-sm sm:text-base text-[#C5CAD3] leading-relaxed">
+                Asymmetric high-collar parka cut from 3-layer Japanese polyurethane-bonded nylon with ultrasonic welded seams and articulated elbow darts.
+              </p>
+
+              <!-- Garment Breakdown List -->
+              <div class="mt-6 pt-6 border-t border-white/10">
+                <span class="font-mono-tech text-[11px] tracking-[0.18em] text-[#7D828D] uppercase block mb-3">
+                  GARMENT ARCHITECTURE BREAKDOWN
+                </span>
+                <ul id="look-garments" class="space-y-2.5 font-mono-tech text-xs text-[#F2F4F7]">
+                  <!-- Populated dynamically -->
+                </ul>
+              </div>
+
+              <!-- Styling & Material Metadata -->
+              <div class="mt-6 grid grid-cols-2 gap-3">
+                <div class="rounded-xl bg-white/[0.03] border border-white/10 p-3.5">
+                  <span class="font-mono-tech text-[10px] text-[#7D828D] block">PRIMARY TEXTILE</span>
+                  <span id="look-fabric" class="font-sans-tech text-xs sm:text-sm text-white mt-1 block">
+                    68% Nylon / 32% Aluminum Film
+                  </span>
+                </div>
+                <div class="rounded-xl bg-white/[0.03] border border-white/10 p-3.5">
+                  <span class="font-mono-tech text-[10px] text-[#7D828D] block">ATELIER ORIGIN</span>
+                  <span id="look-origin" class="font-sans-tech text-xs sm:text-sm text-white mt-1 block">
+                    Kurashiki / Shibuya Lab
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Interactive Thumbnail Filmstrip -->
+            <div class="mt-8 pt-6 border-t border-white/10">
+              <div class="flex items-center justify-between mb-3 font-mono-tech text-[10px] tracking-[0.16em] text-[#7D828D]">
+                <span>SEQUENCE FILMSTRIP [CLICK OR USE ← → KEYS]</span>
+                <span>08 PLATES</span>
+              </div>
+              <div id="lookbook-thumbnails" class="grid grid-cols-4 sm:grid-cols-8 lg:grid-cols-4 gap-2.5">
+                <!-- Thumbnails injected via JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         05. ABOUT / BRAND MANIFESTO ("03 // MANIFESTO")
+         ====================================================================== -->
+    <section id="manifesto" class="py-24 sm:py-32 px-4 sm:px-8 max-w-[1440px] mx-auto border-t border-white/10">
+      <div class="reveal-up grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <!-- Left Sticky Editorial Statement -->
+        <div class="lg:col-span-5 lg:sticky lg:top-28">
+          <span class="font-mono-tech text-xs tracking-[0.22em] text-[#7D828D] block mb-4">
+            03 // BRAND MANIFESTO — 霞の哲学
+          </span>
+
+          <h2 class="font-editorial italic text-4xl sm:text-5xl lg:text-6xl leading-[1.05] text-white">
+            “Between ephemeral mist and cold industrial alloy lies the silhouette of the future.”
+          </h2>
+
+          <div class="mt-8 p-5 glass-chrome rounded-2xl border border-white/15">
+            <p class="font-mono-tech text-xs leading-relaxed text-[#C5CAD3]">
+              霞（かすみ）は、東京の深夜のコンクリートと2000年代初頭のデジタル地下文化から生まれた独立系ファッション・ラボラトリーです。儚さと鋼鉄の永続性を衣服の構造へと昇華させます。
+            </p>
+            <span class="font-mono-tech text-[10px] tracking-[0.18em] text-[#7D828D] block mt-3">
+              — KASUMI DESIGN ARCHIVE, SHIBUYA-KU
+            </span>
+          </div>
+        </div>
+
+        <!-- Right Bilingual Manifesto Essay & Archival Timeline -->
+        <div class="lg:col-span-7 space-y-10">
+          <div class="space-y-6 text-base sm:text-lg text-[#C5CAD3] font-light leading-relaxed">
+            <p>
+              Founded in Tokyo in 2002 as an underground pattern-making collective, <strong class="text-white font-medium">KASUMI (霞)</strong> emerged from the intersection of post-industrial brutalism, early digital subcultures, and traditional Japanese textile alchemy.
+            </p>
+            <p>
+              Rather than chasing seasonal spectacle, every KASUMI garment is conceived as modular protective architecture. We partner with heritage mills in Bisai and Kojima to bond raw natural fibers with liquid metallic coatings, stainless micro-filaments, and heat-reactive membranes that evolve with the wearer’s movement.
+            </p>
+            <p>
+              Our silhouettes reject rigid gender binaries in favor of kinetic volume—articulated pleats, concealed magnetic closures, and raw oxidized seams that age like brushed titanium over decades of urban transit.
+            </p>
+          </div>
+
+          <!-- Three Core Pillars -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
+            <div class="glass-chrome rounded-xl p-5">
+              <span class="font-mono-tech text-xs text-white block mb-2">01 / MATERIALITY</span>
+              <p class="text-xs text-[#7D828D] leading-relaxed">
+                Liquid-metal resin finishes, memory-wire lapels, and high-tenacity Japanese ballistic weaves.
+              </p>
+            </div>
+            <div class="glass-chrome rounded-xl p-5">
+              <span class="font-mono-tech text-xs text-white block mb-2">02 / Y2K ARCHIVE</span>
+              <p class="text-xs text-[#7D828D] leading-relaxed">
+                Inspired by early-2000s Tokyo cyber-zines, monochrome CRT monitors, and Akihabara hardware aesthetics.
+              </p>
+            </div>
+            <div class="glass-chrome rounded-xl p-5">
+              <span class="font-mono-tech text-xs text-white block mb-2">03 / ZERO SURPLUS</span>
+              <p class="text-xs text-[#7D828D] leading-relaxed">
+                Strictly numbered editions produced on allocation in Tokyo, eliminating deadstock waste.
+              </p>
+            </div>
+          </div>
+
+          <!-- Archival Chronology Table -->
+          <div class="glass-chrome rounded-2xl p-6 border border-white/15">
+            <div class="flex items-center justify-between pb-4 border-b border-white/10 font-mono-tech text-xs text-[#7D828D]">
+              <span>CHRONOLOGY // KEY TRANSMISSIONS</span>
+              <span>2002 — 2026</span>
+            </div>
+            <div class="divide-y divide-white/10 font-mono-tech text-xs">
+              <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                <span class="text-white">2002 // GENESIS_00</span>
+                <span class="text-[#C5CAD3]">Secret basement showroom opens in Daikanyama, Tokyo.</span>
+              </div>
+              <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                <span class="text-white">2011 // OXIDE_STUDY</span>
+                <span class="text-[#C5CAD3]">First stainless-steel woven wool coats developed in Bisai.</span>
+              </div>
+              <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                <span class="text-white">2019 // GHOST_PROTOCOL</span>
+                <span class="text-[#C5CAD3]">Paris off-calendar installation inside a decommissioned substation.</span>
+              </div>
+              <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                <span class="text-white">2026 // CHROME_EROSION</span>
+                <span class="text-[#C5CAD3]">AW26 Digital & Physical Archive released globally.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         06. CONTACT, SHOWROOM & DIGITAL CHANNELS ("04 // TRANSMISSION")
+         ====================================================================== -->
+    <section id="contact" class="py-24 sm:py-32 px-4 sm:px-8 max-w-[1440px] mx-auto border-t border-white/10">
+      <div class="reveal-up grid grid-cols-1 lg:grid-cols-12 gap-10">
+        <!-- Left Showroom & Underground Social Directory -->
+        <div class="lg:col-span-5 flex flex-col justify-between space-y-8">
+          <div>
+            <span class="font-mono-tech text-xs tracking-[0.22em] text-[#7D828D] block mb-3">
+              04 // TRANSMISSION & SHOWROOM
+            </span>
+            <h2 class="font-display font-bold uppercase text-3xl sm:text-5xl tracking-tight chrome-text">
+              TOKYO ATELIER
+            </h2>
+            <p class="mt-4 text-sm text-[#C5CAD3] leading-relaxed">
+              Private showroom viewings, press archive pulls, and international stockist appointments are conducted strictly by prior digital transmission.
+            </p>
+          </div>
+
+          <!-- Showroom Coordinates Card -->
+          <div class="glass-chrome rounded-2xl p-6 space-y-4 font-mono-tech text-xs">
+            <div class="flex justify-between border-b border-white/10 pb-3">
+              <span class="text-[#7D828D]">LOCATION</span>
+              <span class="text-white text-right">Jinnan 1-Chome, Shibuya-ku, Tokyo 150-0041</span>
+            </div>
+            <div class="flex justify-between border-b border-white/10 pb-3">
+              <span class="text-[#7D828D]">PRESS & SALES</span>
+              <span class="text-white">archive@kasumi-tokyo.jp</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-[#7D828D]">VIEWING HOURS</span>
+              <span class="text-white">WED — SUN // 13:00 – 20:00 JST</span>
+            </div>
+          </div>
+
+          <!-- Underground / Editorial Social Links -->
+          <div>
+            <span class="font-mono-tech text-[11px] tracking-[0.18em] text-[#7D828D] block mb-3">
+              NETWORK NODES
+            </span>
+            <div class="grid grid-cols-2 gap-3 font-mono-tech text-xs">
+              <a href="#contact" class="glass-chrome rounded-xl px-4 py-3 flex items-center justify-between hover:border-white/40 transition-colors">
+                <span>ARE.NA // VISUAL_INDEX</span>
+                <span>↗</span>
+              </a>
+              <a href="#contact" class="glass-chrome rounded-xl px-4 py-3 flex items-center justify-between hover:border-white/40 transition-colors">
+                <span>VIMEO // RUNWAY_REELS</span>
+                <span>↗</span>
+              </a>
+              <a href="#contact" class="glass-chrome rounded-xl px-4 py-3 flex items-center justify-between hover:border-white/40 transition-colors">
+                <span>SIGNAL // PRIVATE_DESK</span>
+                <span>↗</span>
+              </a>
+              <a href="#contact" class="glass-chrome rounded-xl px-4 py-3 flex items-center justify-between hover:border-white/40 transition-colors">
+                <span>RSS // ARCHIVE_FEED</span>
+                <span>↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Interactive Appointment / Inquiry Terminal -->
+        <div class="lg:col-span-7">
+          <div class="glass-chrome rounded-2xl p-6 sm:p-10 border border-white/20">
+            <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-6 font-mono-tech text-xs">
+              <span class="text-white">DIRECT TRANSMISSION TERMINAL</span>
+              <span class="text-[#7D828D]">ENCRYPTION: TLS_1.3</span>
+            </div>
+
+            <form id="inquiry-form" class="space-y-5" novalidate>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="sender-name" class="block font-mono-tech text-[11px] tracking-[0.14em] text-[#C5CAD3] mb-2">
+                    NAME / ENTITY *
+                  </label>
+                  <input
+                    id="sender-name"
+                    name="name"
+                    type="text"
+                    required
+                    placeholder="e.g. Kenji Takahashi / GR8"
+                    class="w-full rounded-xl bg-black/50 border border-white/15 focus:border-white px-4 py-3 text-sm text-white placeholder-[#4B505A] focus:outline-none transition-colors"
+                  />
+                </div>
+
+                <div>
+                  <label for="sender-email" class="block font-mono-tech text-[11px] tracking-[0.14em] text-[#C5CAD3] mb-2">
+                    RETURN ADDRESS (EMAIL) *
+                  </label>
+                  <input
+                    id="sender-email"
+                    name="email"
+                    type="email"
+                    required
+                    placeholder="name@domain.com"
+                    class="w-full rounded-xl bg-black/50 border border-white/15 focus:border-white px-4 py-3 text-sm text-white placeholder-[#4B505A] focus:outline-none transition-colors"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label for="inquiry-type" class="block font-mono-tech text-[11px] tracking-[0.14em] text-[#C5CAD3] mb-2">
+                  TRANSMISSION PROTOCOL
+                </label>
+                <select
+                  id="inquiry-type"
+                  name="type"
+                  class="w-full rounded-xl bg-[#0c0d10] border border-white/15 focus:border-white px-4 py-3 text-sm text-white focus:outline-none transition-colors"
+                >
+                  <option value="showroom">PRIVATE TOKYO SHOWROOM APPOINTMENT</option>
+                  <option value="press">EDITORIAL & PRESS SAMPLE PULL</option>
+                  <option value="stockist">INTERNATIONAL BUYER / STOCKIST INQUIRY</option>
+                  <option value="archive">BESPOKE ARCHIVE COMMISSION</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="inquiry-message" class="block font-mono-tech text-[11px] tracking-[0.14em] text-[#C5CAD3] mb-2">
+                  MESSAGE / GARMENT SERIALS *
+                </label>
+                <textarea
+                  id="inquiry-message"
+                  name="message"
+                  rows="4"
+                  required
+                  placeholder="Specify preferred viewing dates or AW26 serial codes..."
+                  class="w-full rounded-xl bg-black/50 border border-white/15 focus:border-white px-4 py-3 text-sm text-white placeholder-[#4B505A] focus:outline-none transition-colors"
+                ></textarea>
+              </div>
+
+              <!-- Form Feedback Banner (Replaces alert()) -->
+              <div
+                id="form-feedback"
+                class="hidden rounded-xl p-4 font-mono-tech text-xs border"
+                role="status"
+              ></div>
+
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+                <span class="font-mono-tech text-[11px] text-[#7D828D]">
+                  RESPONSE LATENCY: &lt; 24H JST
+                </span>
+                <button type="submit" class="chrome-btn rounded-xl px-7 py-3.5">
+                  <span>TRANSMIT INQUIRY</span>
+                  <span>→</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       07. COLOPHON FOOTER (CONCEPT DISCLAIMER)
+       ======================================================================== -->
+  <footer class="border-t border-white/10 py-10 px-4 sm:px-8 max-w-[1440px] mx-auto font-mono-tech text-[11px] tracking-[0.14em] text-[#7D828D]">
+    <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div>
+        <span class="text-white font-medium">KASUMI (霞) — TOKYO DIGITAL ARCHIVE</span>
+        <p class="mt-1 text-[#7D828D]">
+          INDEPENDENT CONCEPT PROJECT // FICTIONAL AVANT-GARDE FASHION HOUSE & EDITORIAL DIRECTION.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-6">
+        <span>ALL RIGHTS RESERVED © 2002–2026</span>
+        <a href="#top" class="text-white hover:underline">BACK TO TOP ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       08. GARMENT SPECIFICATION INSPECTOR MODAL
+       ======================================================================== -->
+  <div
+    id="garment-modal"
+    class="hidden fixed inset-0 z-[100] bg-black/80 backdrop-blur-md flex items-center justify-center p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-garment-title"
+  >
+    <div class="glass-chrome max-w-3xl w-full rounded-2xl border border-white/25 overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-white/10 font-mono-tech text-xs">
+        <span id="modal-garment-serial" class="text-[#C5CAD3]">SERIAL // KSM-AW26-001</span>
+        <button
+          id="close-modal-btn"
+          type="button"
+          class="chrome-btn rounded-lg px-3 py-1.5 text-[11px]"
+        >
+          CLOSE [ESC]
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12">
+        <div class="md:col-span-5 editorial-photo-wrap aspect-[3/4] md:aspect-auto">
+          <img
+            id="modal-garment-img"
+            src=""
+            alt="Selected KASUMI Garment"
+            class="editorial-photo"
+          />
+        </div>
+
+        <div class="md:col-span-7 p-6 sm:p-8 flex flex-col justify-between space-y-6">
+          <div>
+            <span id="modal-garment-jp" class="font-mono-tech text-xs text-[#7D828D] block">
+              液体金属コート
+            </span>
+            <h3 id="modal-garment-title" class="font-display font-bold text-2xl sm:text-3xl text-white mt-1">
+              Garment Title
+            </h3>
+            <p id="modal-garment-desc" class="mt-4 text-sm text-[#C5CAD3] leading-relaxed">
+              Detailed description of garment cut, silhouette, and textile finish.
+            </p>
+
+            <div class="mt-6 space-y-2.5 border-t border-white/10 pt-4 font-mono-tech text-xs">
+              <div class="flex justify-between">
+                <span class="text-[#7D828D]">COMPOSITION:</span>
+                <span id="modal-garment-comp" class="text-white text-right">100% Coated Nylon</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-[#7D828D]">FINISH:</span>
+                <span id="modal-garment-finish" class="text-white text-right">Anodized Chrome Resin</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-[#7D828D]">EDITION RUN:</span>
+                <span id="modal-garment-edition" class="text-white text-right">30 PIECES WORLDWIDE</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-[#7D828D]">ARCHIVE VALUE:</span>
+                <span id="modal-garment-price" class="text-white text-right">¥185,000 JPY</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+            <span class="font-mono-tech text-[10px] text-[#7D828D]">MADE IN JAPAN // SHIBUYA LAB</span>
+            <a href="#contact" id="modal-request-btn" class="chrome-btn rounded-xl px-5 py-2.5 text-[11px]">
+              REQUEST PRIVATE VIEWING →
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       09. VANILLA JAVASCRIPT ARCHITECTURE (CLOCK, COLLECTION, LOOKBOOK, MODAL)
+       ======================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      /* ----------------------------------------------------------------------
+         A. CURATED COLLECTION DATA (AW26: CHROME EROSION)
+         ---------------------------------------------------------------------- */
+      const collectionItems = [
+        {
+          serial: 'KSM-AW26-001',
+          jp: '液体金属トレンチ',
+          title: 'MERCURY RESIN TRENCH',
+          category: 'OUTERWEAR // 01',
+          span: 'md:col-span-7',
+          aspect: 'aspect-[16/11]',
+          image: 'https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1200&q=85',
+          composition: '72% High-Tenacity Nylon, 28% Polyurethane Silver Film',
+          finish: 'Hand-burnished liquid chrome micro-coating',
+          edition: '25 NUMBERED PIECES',
+          price: '¥240,000 JPY',
+          description: 'Full-length storm trench featuring memory-wire storm lapels, welded seam tape, and a reflective silver-oxide surface that develops subtle crease patinas over time.'
+        },
+        {
+          serial: 'KSM-AW26-002',
+          jp: '非対称アーマージャケット',
+          title: 'OXIDE ARTICULATED BOMBER',
+          category: 'OUTERWEAR // 02',
+          span: 'md:col-span-5',
+          aspect: 'aspect-[4/5]',
+          image: 'https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=1000&q=85',
+          composition: '65% Virgin Wool, 35% Stainless Steel Filament',
+          finish: 'Carbonized graphite wash with anodized D-rings',
+          edition: '30 NUMBERED PIECES',
+          price: '¥195,000 JPY',
+          description: 'Cropped sculptural flight jacket engineered with 14-panel articulated sleeves, internal harness straps, and custom-milled titanium snap hardware.'
+        },
+        {
+          serial: 'KSM-AW26-003',
+          jp: '重力プリーツトラウザー',
+          title: 'KINETIC PLEAT TROUSERS',
+          category: 'BOTTOMS // 03',
+          span: 'md:col-span-5',
+          aspect: 'aspect-[4/5]',
+          image: 'https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=1000&q=85',
+          composition: '100% Japanese Technical Gabardine',
+          finish: 'Cold-pressed architectural creases',
+          edition: '40 NUMBERED PIECES',
+          price: '¥118,000 JPY',
+          description: 'Wide-volume pleated trousers featuring adjustable magnetic ankle gussets that transform the silhouette from fluid drape to tapered industrial boot-cut.'
+        },
+        {
+          serial: 'KSM-AW26-004',
+          jp: '神経網ニットトップ',
+          title: 'CIRCUIT MESH SECOND-SKIN',
+          category: 'KNITWEAR // 04',
+          span: 'md:col-span-7',
+          aspect: 'aspect-[16/11]',
+          image: 'https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1200&q=85',
+          composition: '58% Viscose, 24% Lurex Silver Thread, 18% Elastane',
+          finish: 'Seamless circular Tokyo jacquard',
+          edition: '50 NUMBERED PIECES',
+          price: '¥76,000 JPY',
+          description: 'Semi-translucent high-neck knit layer mapped with topographic metallic circuitry patterns inspired by early-2000s Tokyo transit schematics.'
+        },
+        {
+          serial: 'KSM-AW26-005',
+          jp: 'モノリスレザーコート',
+          title: 'MONOLITH DRAPED OVERCOAT',
+          category: 'TAILORING // 05',
+          span: 'md:col-span-6',
+          aspect: 'aspect-[5/4]',
+          image: 'https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1100&q=85',
+          composition: '85% Cashmere-Wool Blend, 15% Polyamide',
+          finish: 'Brushed obsidian felt with raw-cut edges',
+          edition: '20 NUMBERED PIECES',
+          price: '¥285,000 JPY',
+          description: 'Minimalist floor-grazing coat constructed without exterior buttons, secured via concealed neodymium magnets embedded inside the front placket.'
+        },
+        {
+          serial: 'KSM-AW26-006',
+          jp: 'クロームモジュールバッグ',
+          title: 'ALLOY SLING CARRIER V2',
+          category: 'OBJECT // 06',
+          span: 'md:col-span-6',
+          aspect: 'aspect-[5/4]',
+          image: 'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=1100&q=85',
+          composition: 'Ballistic Cordura & Aircraft-Grade Aluminum',
+          finish: 'Bead-blasted satin silver frame',
+          edition: '35 NUMBERED PIECES',
+          price: '¥94,000 JPY',
+          description: 'Ergonomic crossbody shell case molded over a brushed aluminum spine with waterproof YKK AquaGuard zippers and modular carabiner mounts.'
+        }
+      ];
+
+      /* ----------------------------------------------------------------------
+         B. INTERACTIVE LOOKBOOK SEQUENCE (08 PLATES)
+         ---------------------------------------------------------------------- */
+      const lookbookPlates = [
+        {
+          id: '01',
+          serial: 'ARCHIVE_ID // KSM-AW26-L01',
+          jpTitle: '第01態 — 液体装甲',
+          title: 'LOOK 01 — LIQUID ARMOR SHELL',
+          image: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1200&q=85',
+          description: 'Asymmetric high-collar parka cut from 3-layer Japanese polyurethane-bonded nylon with ultrasonic welded seams and articulated elbow darts.',
+          garments: [
+            '01. MERCURY RESIN TRENCH [KSM-AW26-001]',
+            '02. CIRCUIT MESH SECOND-SKIN [KSM-AW26-004]',
+            '03. TITANIUM SOLE DERBY PROTOTYPE'
+          ],
+          fabric: '72% Nylon / 28% Silver Film',
+          origin: 'Kurashiki / Shibuya Lab',
+          xray: {
+            code: 'KSM-L01',
+            shoulder: '54.0 CM (EXTENDED)',
+            chest: '128.0 CM (GUSSETED)',
+            hardware: 'YKK EXCELLA TITANIUM / MAGNETIC',
+            weight: '460 GSM LIQUID-COATED'
+          }
+        },
+        {
+          id: '02',
+          serial: 'ARCHIVE_ID // KSM-AW26-L02',
+          jpTitle: '第02態 — 霧のシルエット',
+          title: 'LOOK 02 — SUBSURFACE DRAPE',
+          image: 'https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1200&q=85',
+          description: 'Layered charcoal wool over-shirt paired with ultra-wide kinetic pleated trousers engineered for fluid movement through dense urban transit.',
+          garments: [
+            '01. MONOLITH DRAPED OVERCOAT [KSM-AW26-005]',
+            '02. KINETIC PLEAT TROUSERS [KSM-AW26-003]',
+            '03. ANODIZED CHROME WAIST HARNESS'
+          ],
+          fabric: '85% Wool / 15% Stainless Filament',
+          origin: 'Bisai / Tokyo Atelier',
+          xray: {
+            code: 'KSM-L02',
+            shoulder: '51.5 CM (DROPPED)',
+            chest: '134.0 CM (ARCHITECTURAL)',
+            hardware: 'NEODYMIUM CONCEALED CLOSURE',
+            weight: '520 GSM BRUSHED FELT'
+          }
+        },
+        {
+          id: '03',
+          serial: 'ARCHIVE_ID // KSM-AW26-L03',
+          jpTitle: '第03態 — 鋼鉄の輪郭',
+          title: 'LOOK 03 — CHROME CONTOUR',
+          image: 'https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1200&q=85',
+          description: 'Form-fitting metallic jacquard base layer juxtaposed against heavy raw-edge industrial denim treated with graphite pigment.',
+          garments: [
+            '01. CIRCUIT MESH SECOND-SKIN [KSM-AW26-004]',
+            '02. GRAPHITE WAXED CARGO DENIM',
+            '03. ALLOY SLING CARRIER V2 [KSM-AW26-006]'
+          ],
+          fabric: '58% Viscose / 24% Silver Lurex',
+          origin: 'Kojima / Shibuya Lab',
+          xray: {
+            code: 'KSM-L03',
+            shoulder: '44.0 CM (ANATOMICAL)',
+            chest: '96.0 CM (COMPRESSION)',
+            hardware: 'AIRCRAFT ALUMINUM CARABINER',
+            weight: '290 GSM CIRCULAR KNIT'
+          }
+        },
+        {
+          id: '04',
+          serial: 'ARCHIVE_ID // KSM-AW26-L04',
+          jpTitle: '第04態 — 都市の残響',
+          title: 'LOOK 04 — NOCTURNE PROTOCOL',
+          image: 'https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=1200&q=85',
+          description: 'Cropped oxidized flight bomber featuring detachable storm hood and internal suspension straps for off-shoulder carry.',
+          garments: [
+            '01. OXIDE ARTICULATED BOMBER [KSM-AW26-002]',
+            '02. ASYMMETRIC WRAP SKIRT-TROUSER',
+            '03. BRUSHED STEEL CHOKER RING'
+          ],
+          fabric: '65% Virgin Wool / 35% Steel Wire',
+          origin: 'Okayama / Tokyo Atelier',
+          xray: {
+            code: 'KSM-L04',
+            shoulder: '56.0 CM (BOXED)',
+            chest: '132.0 CM (CROPPED)',
+            hardware: 'CUSTOM MILLED D-RING MATRIX',
+            weight: '490 GSM MEMORY WEAVE'
+          }
+        },
+        {
+          id: '05',
+          serial: 'ARCHIVE_ID // KSM-AW26-L05',
+          jpTitle: '第05態 — 反射神経',
+          title: 'LOOK 05 — SPECULAR MONOLITH',
+          image: 'https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1200&q=85',
+          description: 'High-contrast monochrome tailoring eliminating all superfluous seams, allowing the silver-coated textile sheen to define the form.',
+          garments: [
+            '01. SCULPTED LAPEL BLAZER [ARCHIVE_09]',
+            '02. KINETIC PLEAT TROUSERS [KSM-AW26-003]',
+            '03. OBSIDIAN GLASSES FRAME'
+          ],
+          fabric: '100% Liquid-Coated Gabardine',
+          origin: 'Bisai / Shibuya Lab',
+          xray: {
+            code: 'KSM-L05',
+            shoulder: '49.0 CM (STRUCTURED)',
+            chest: '116.0 CM (TAILORED)',
+            hardware: 'INTERNAL HORN & TITANIUM',
+            weight: '410 GSM COATED TWILL'
+          }
+        },
+        {
+          id: '06',
+          serial: 'ARCHIVE_ID // KSM-AW26-L06',
+          jpTitle: '第06態 — 境界線',
+          title: 'LOOK 06 — THRESHOLD LAYER',
+          image: 'https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=1200&q=85',
+          description: 'Translucent ripstop membrane worn over heavy brushed cashmere, creating a ghostly moiré interference pattern under direct light.',
+          garments: [
+            '01. TRANSLUCENT MEMBRANE ANORAK',
+            '02. CASHMERE RIBBED UNDER-TUNIC',
+            '03. ALLOY SLING CARRIER V2 [KSM-AW26-006]'
+          ],
+          fabric: '100% Micro-Ripstop Polyamide',
+          origin: 'Fukui / Tokyo Atelier',
+          xray: {
+            code: 'KSM-L06',
+            shoulder: '53.0 CM (RAGLAN)',
+            chest: '130.0 CM (LAYERED)',
+            hardware: 'ULTRASONIC BONDED SEAMS',
+            weight: '145 GSM FEATHERWEIGHT'
+          }
+        },
+        {
+          id: '07',
+          serial: 'ARCHIVE_ID // KSM-AW26-L07',
+          jpTitle: '第07態 — 静寂の構造',
+          title: 'LOOK 07 — INDUSTRIAL SILENCE',
+          image: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1200&q=85',
+          description: 'Minimalist funnel-neck vest with reinforced shoulder plates, engineered as an all-season modular core piece.',
+          garments: [
+            '01. BALLISTIC FUNNEL-NECK GILET',
+            '02. CIRCUIT MESH SECOND-SKIN [KSM-AW26-004]',
+            '03. OXIDIZED SILVER EAR CUFF'
+          ],
+          fabric: 'Cordura Nylon / Liquid Resin',
+          origin: 'Shibuya Pattern Lab',
+          xray: {
+            code: 'KSM-L07',
+            shoulder: '47.5 CM (REINFORCED)',
+            chest: '118.0 CM (MODULAR)',
+            hardware: 'MATTE CHROME SNAP SYSTEM',
+            weight: '440 GSM BALLISTIC'
+          }
+        },
+        {
+          id: '08',
+          serial: 'ARCHIVE_ID // KSM-AW26-L08',
+          jpTitle: '第08態 — 終焉と再生',
+          title: 'LOOK 08 — CHROME EROSION FINALE',
+          image: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1200&q=85',
+          description: 'Closing runway silhouette uniting full-length mercury trench coat, metallic knitwear, and modular aluminum luggage hardware.',
+          garments: [
+            '01. MERCURY RESIN TRENCH [KSM-AW26-001]',
+            '02. MONOLITH DRAPED OVERCOAT [KSM-AW26-005]',
+            '03. ALLOY SLING CARRIER V2 [KSM-AW26-006]'
+          ],
+          fabric: 'Multi-Layer Hybrid Alloy',
+          origin: 'Tokyo Master Archive',
+          xray: {
+            code: 'KSM-L08',
+            shoulder: '55.0 CM (MONUMENTAL)',
+            chest: '136.0 CM (OVER-SCALE)',
+            hardware: 'FULL TITANIUM & NEODYMIUM',
+            weight: '610 GSM COMPOSITE'
+          }
+        }
+      ];
+
+      /* ----------------------------------------------------------------------
+         C. LIVE TOKYO JST CLOCK
+         ---------------------------------------------------------------------- */
+      function updateTokyoClock() {
+        try {
+          const now = new Date();
+          const formatter = new Intl.DateTimeFormat('en-GB', {
+            timeZone: 'Asia/Tokyo',
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+            hour12: false
+          });
+          const formatted = formatter.format(now);
+          const desktopEl = document.getElementById('tokyo-clock');
+          const mobileEl = document.getElementById('tokyo-clock-mobile');
+          if (desktopEl) desktopEl.textContent = `${formatted} JST`;
+          if (mobileEl) mobileEl.textContent = `${formatted} JST`;
+        } catch (err) {
+          // Graceful fallback if Intl timezone fails
+          const fallback = new Date().toISOString().slice(11, 19);
+          const desktopEl = document.getElementById('tokyo-clock');
+          if (desktopEl) desktopEl.textContent = `${fallback} UTC`;
+        }
+      }
+      updateTokyoClock();
+      setInterval(updateTokyoClock, 1000);
+
+      /* ----------------------------------------------------------------------
+         D. MOBILE MENU TOGGLE
+         ---------------------------------------------------------------------- */
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenuDrawer = document.getElementById('mobile-menu-drawer');
+      const mobileMenuLabel = document.getElementById('mobile-menu-label');
+
+      if (mobileMenuBtn && mobileMenuDrawer) {
+        mobileMenuBtn.addEventListener('click', () => {
+          const isHidden = mobileMenuDrawer.classList.contains('hidden');
+          mobileMenuDrawer.classList.toggle('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', String(isHidden));
+          mobileMenuLabel.textContent = isHidden ? 'CLOSE [×]' : 'INDEX [+]';
+        });
+
+        document.querySelectorAll('.mobile-nav-item').forEach(link => {
+          link.addEventListener('click', () => {
+            mobileMenuDrawer.classList.add('hidden');
+            mobileMenuBtn.setAttribute('aria-expanded', 'false');
+            mobileMenuLabel.textContent = 'INDEX [+]';
+          });
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         E. RENDER COLLECTION GRID & GARMENT INSPECTOR MODAL
+         ---------------------------------------------------------------------- */
+      const collectionGrid = document.getElementById('collection-grid');
+      const modal = document.getElementById('garment-modal');
+      const closeModalBtn = document.getElementById('close-modal-btn');
+      const modalRequestBtn = document.getElementById('modal-request-btn');
+
+      function openGarmentModal(item) {
+        document.getElementById('modal-garment-serial').textContent = `SERIAL // ${item.serial}`;
+        document.getElementById('modal-garment-jp').textContent = item.jp;
+        document.getElementById('modal-garment-title').textContent = item.title;
+        document.getElementById('modal-garment-desc').textContent = item.description;
+        document.getElementById('modal-garment-comp').textContent = item.composition;
+        document.getElementById('modal-garment-finish').textContent = item.finish;
+        document.getElementById('modal-garment-edition').textContent = item.edition;
+        document.getElementById('modal-garment-price').textContent = item.price;
+
+        const imgEl = document.getElementById('modal-garment-img');
+        imgEl.src = item.image;
+        imgEl.alt = item.title;
+
+        // Pre-fill message field if user clicks "Request Private Viewing"
+        modalRequestBtn.onclick = () => {
+          closeGarmentModal();
+          const msgBox = document.getElementById('inquiry-message');
+          if (msgBox) {
+            msgBox.value = `Requesting private Tokyo showroom viewing for ${item.title} (${item.serial}).`;
+          }
+        };
+
+        modal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeGarmentModal() {
+        modal.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+
+      if (closeModalBtn) closeModalBtn.addEventListener('click', closeGarmentModal);
+      if (modal) {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) closeGarmentModal();
+        });
+      }
+
+      if (collectionGrid) {
+        collectionItems.forEach((item) => {
+          const article = document.createElement('article');
+          article.className = `${item.span} reveal-up group cursor-pointer`;
+          article.innerHTML = `
+            <div class="editorial-photo-wrap reg-marks rounded-2xl ${item.aspect} w-full">
+              <img
+                src="${item.image}"
+                alt="${item.title}"
+                loading="lazy"
+                class="editorial-photo"
+                onerror="this.src='https://placehold.co/900x1000/111215/F2F4F7?text=${encodeURIComponent(item.serial)}'"
+              />
+              <div class="absolute top-4 left-4 z-20 flex items-center gap-2">
+                <span class="glass-chrome rounded-md px-2.5 py-1 font-mono-tech text-[10px] tracking-[0.14em] text-white">
+                  ${item.serial}
+                </span>
+              </div>
+              <div class="absolute bottom-4 left-4 right-4 z-20 glass-chrome rounded-xl p-4 flex items-center justify-between gap-4 transition-transform duration-500 group-hover:-translate-y-1">
+                <div>
+                  <span class="font-mono-tech text-[10px] tracking-[0.16em] text-[#7D828D] block">
+                    ${item.category} // ${item.jp}
+                  </span>
+                  <h3 class="font-display font-bold text-base sm:text-lg text-white mt-0.5 tracking-tight">
+                    ${item.title}
+                  </h3>
+                </div>
+                <span class="chrome-btn rounded-lg px-3 py-2 text-[10px] shrink-0">
+                  SPEC [+]
+                </span>
+              </div>
+            </div>
+          `;
+          article.addEventListener('click', () => openGarmentModal(item));
+          collectionGrid.appendChild(article);
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         F. INTERACTIVE LOOKBOOK CONTROLLER
+         ---------------------------------------------------------------------- */
+      let currentLookIndex = 0;
+      let isXrayActive = false;
+
+      const mainImgEl = document.getElementById('lookbook-main-img');
+      const counterEl = document.getElementById('look-counter');
+      const serialEl = document.getElementById('look-serial');
+      const jpTitleEl = document.getElementById('look-jp-title');
+      const titleEl = document.getElementById('look-title');
+      const descEl = document.getElementById('look-description');
+      const garmentsListEl = document.getElementById('look-garments');
+      const fabricEl = document.getElementById('look-fabric');
+      const originEl = document.getElementById('look-origin');
+      const thumbnailsContainer = document.getElementById('lookbook-thumbnails');
+
+      // X-Ray elements
+      const xrayToggleBtn = document.getElementById('xray-toggle-btn');
+      const xrayLayer = document.getElementById('lookbook-xray-layer');
+      const xrayStatus = document.getElementById('xray-status');
+      const xrayIndicator = document.getElementById('xray-indicator');
+
+      function renderLook(index) {
+        currentLookIndex = (index + lookbookPlates.length) % lookbookPlates.length;
+        const look = lookbookPlates[currentLookIndex];
+
+        mainImgEl.style.opacity = '0.45';
+        setTimeout(() => {
+          mainImgEl.src = look.image;
+          mainImgEl.alt = look.title;
+          mainImgEl.style.opacity = '1';
+        }, 120);
+
+        counterEl.textContent = `${look.id} / 08`;
+        serialEl.textContent = look.serial;
+        jpTitleEl.textContent = look.jpTitle;
+        titleEl.textContent = look.title;
+        descEl.textContent = look.description;
+        fabricEl.textContent = look.fabric;
+        originEl.textContent = look.origin;
+
+        // Update X-ray telemetry
+        document.getElementById('xray-code').textContent = look.xray.code;
+        document.getElementById('xray-shoulder').textContent = look.xray.shoulder;
+        document.getElementById('xray-chest').textContent = look.xray.chest;
+        document.getElementById('xray-hardware').textContent = look.xray.hardware;
+        document.getElementById('xray-weight').textContent = look.xray.weight;
+
+        // Render Garment Breakdown List
+        garmentsListEl.innerHTML = look.garments
+          .map(
+            (g) => `<li class="flex items-center gap-2.5 py-1 border-b border-white/5">
+              <span class="w-1.5 h-1.5 rounded-full bg-white/60"></span>
+              <span>${g}</span>
+            </li>`
+          )
+          .join('');
+
+        // Highlight active thumbnail
+        document.querySelectorAll('.look-thumb-btn').forEach((btn, idx) => {
+          if (idx === currentLookIndex) {
+            btn.classList.add('ring-2', 'ring-white', 'opacity-100');
+            btn.classList.remove('opacity-50');
+          } else {
+            btn.classList.remove('ring-2', 'ring-white', 'opacity-100');
+            btn.classList.add('opacity-50');
+          }
+        });
+      }
+
+      // Build Thumbnail Filmstrip
+      if (thumbnailsContainer) {
+        lookbookPlates.forEach((plate, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.ariaLabel = `Select ${plate.title}`;
+          btn.className = 'look-thumb-btn relative rounded-lg overflow-hidden aspect-[3/4] border border-white/20 transition-all opacity-50 hover:opacity-90 focus:outline-none';
+          btn.innerHTML = `
+            <img src="${plate.image}" alt="${plate.title}" class="w-full h-full object-cover grayscale contrast-125" />
+            <span class="absolute bottom-1 right-1 bg-black/80 px-1.5 py-0.5 rounded font-mono-tech text-[9px] text-white">
+              ${plate.id}
+            </span>
+          `;
+          btn.addEventListener('click', () => renderLook(idx));
+          thumbnailsContainer.appendChild(btn);
+        });
+      }
+
+      // Prev / Next Controls
+      document.getElementById('look-prev-btn')?.addEventListener('click', () => {
+        renderLook(currentLookIndex - 1);
+      });
+      document.getElementById('look-next-btn')?.addEventListener('click', () => {
+        renderLook(currentLookIndex + 1);
+      });
+
+      // X-Ray Overlay Toggle
+      xrayToggleBtn?.addEventListener('click', () => {
+        isXrayActive = !isXrayActive;
+        xrayToggleBtn.setAttribute('aria-pressed', String(isXrayActive));
+        xrayStatus.textContent = isXrayActive ? 'ON' : 'OFF';
+        if (isXrayActive) {
+          xrayLayer.classList.remove('hidden');
+          xrayIndicator.classList.remove('bg-white/40');
+          xrayIndicator.classList.add('bg-emerald-400', 'animate-pulse');
+        } else {
+          xrayLayer.classList.add('hidden');
+          xrayIndicator.classList.add('bg-white/40');
+          xrayIndicator.classList.remove('bg-emerald-400', 'animate-pulse');
+        }
+      });
+
+      // Keyboard Navigation (Escape for modal, Left/Right arrows for Lookbook)
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+          closeGarmentModal();
+          return;
+        }
+        // Only trigger arrow keys when not typing in an input/textarea
+        const tag = document.activeElement?.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+
+        if (e.key === 'ArrowLeft') {
+          renderLook(currentLookIndex - 1);
+        } else if (e.key === 'ArrowRight') {
+          renderLook(currentLookIndex + 1);
+        }
+      });
+
+      // Initialize Look 01
+      renderLook(0);
+
+      /* ----------------------------------------------------------------------
+         G. INQUIRY FORM VALIDATION & TRANSMISSION FEEDBACK
+         ---------------------------------------------------------------------- */
+      const inquiryForm = document.getElementById('inquiry-form');
+      const formFeedback = document.getElementById('form-feedback');
+
+      if (inquiryForm && formFeedback) {
+        inquiryForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = document.getElementById('sender-name').value.trim();
+          const email = document.getElementById('sender-email').value.trim();
+          const message = document.getElementById('inquiry-message').value.trim();
+
+          formFeedback.classList.remove('hidden', 'border-red-400/40', 'bg-red-950/40', 'text-red-200', 'border-emerald-400/40', 'bg-emerald-950/40', 'text-emerald-200');
+
+          if (!name || !email || !email.includes('@') || !message) {
+            formFeedback.classList.add('border-red-400/40', 'bg-red-950/40', 'text-red-200');
+            formFeedback.textContent = 'ERR_400 // PLEASE COMPLETE ALL REQUIRED TRANSMISSION FIELDS WITH A VALID ADDRESS.';
+            return;
+          }
+
+          const refCode = `KSM-${Math.floor(100000 + Math.random() * 900000)}`;
+          formFeedback.classList.add('border-emerald-400/40', 'bg-emerald-950/40', 'text-emerald-200');
+          formFeedback.innerHTML = `TRANSMISSION RECEIVED [REF: <strong>${refCode}</strong>] — OUR SHIBUYA DESK WILL RESPOND TO <strong>${email}</strong> WITHIN 24H JST.`;
+          inquiryForm.reset();
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         H. SCROLL REVEAL & ACTIVE NAVIGATION OBSERVER
+         ---------------------------------------------------------------------- */
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+
+      document.querySelectorAll('.reveal-up').forEach((el) => revealObserver.observe(el));
+
+      const sections = ['collection', 'lookbook', 'manifesto', 'contact'];
+      const navLinks = document.querySelectorAll('.nav-link');
+
+      const navObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const id = entry.target.getAttribute('id');
+              navLinks.forEach((link) => {
+                link.classList.toggle('active', link.getAttribute('data-nav') === id);
+              });
+            }
+          });
+        },
+        { rootMargin: '-35% 0px -55% 0px' }
+      );
+
+      sections.forEach((id) => {
+        const sectionEl = document.getElementById(id);
+        if (sectionEl) navObserver.observe(sectionEl);
+      });
+    });
+  </script>
+</body>
+</html>
